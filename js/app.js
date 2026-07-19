@@ -422,11 +422,14 @@
     },
 
     // Bottom sheet. Returns {root, close}. onClose optional.
+    // Dismissable four ways: ✕ button, swipe down, tap backdrop, Escape.
     sheet(html, opts) {
       opts = opts || {};
       const backdrop = document.createElement('div');
       backdrop.className = 'sheet-backdrop';
-      backdrop.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" ${opts.label ? `aria-label="${esc(opts.label)}"` : ''}><div class="sheet-handle"></div>${html}</div>`;
+      backdrop.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" ${opts.label ? `aria-label="${esc(opts.label)}"` : ''}>
+        <div class="sheet-top"><span class="sheet-handle" aria-hidden="true"></span>
+        <button type="button" class="btn-icon sheet-close" aria-label="Close">✕</button></div>${html}</div>`;
       const prevFocus = document.activeElement;
       function close() {
         backdrop.remove();
@@ -439,7 +442,38 @@
       document.addEventListener('keydown', onKey);
       $('#sheet-root').appendChild(backdrop);
       const sheetEl = backdrop.firstElementChild;
-      const focusable = sheetEl.querySelector('input, select, textarea, button');
+      sheetEl.querySelector('.sheet-close').addEventListener('click', close);
+
+      // Swipe-down to dismiss: drag when the sheet is scrolled to the top,
+      // with live transform feedback; release past 90px closes.
+      let startY = null, delta = 0, dragging = false;
+      sheetEl.addEventListener('touchstart', (e) => {
+        if (sheetEl.scrollTop > 2) return;
+        startY = e.touches[0].clientY; delta = 0; dragging = true;
+      }, { passive: true });
+      sheetEl.addEventListener('touchmove', (e) => {
+        if (!dragging || startY == null) return;
+        delta = e.touches[0].clientY - startY;
+        if (delta > 0 && sheetEl.scrollTop <= 2) {
+          sheetEl.style.transition = 'none';
+          sheetEl.style.transform = `translateY(${delta}px)`;
+        } else if (delta < -8) {
+          // user is scrolling content upward — cancel the drag
+          dragging = false;
+          sheetEl.style.transform = ''; sheetEl.style.transition = '';
+        }
+      }, { passive: true });
+      const endDrag = () => {
+        if (!dragging) return;
+        dragging = false;
+        if (delta > 90) { close(); return; }
+        sheetEl.style.transition = 'transform .18s ease';
+        sheetEl.style.transform = '';
+      };
+      sheetEl.addEventListener('touchend', endDrag);
+      sheetEl.addEventListener('touchcancel', endDrag);
+
+      const focusable = sheetEl.querySelector('input, select, textarea, button:not(.sheet-close)');
       if (focusable) focusable.focus();
       return { root: sheetEl, close };
     },

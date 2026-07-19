@@ -1,6 +1,6 @@
 /* MacroPilot service worker — offline-first app shell.
    Bump CACHE_VERSION whenever any shipped file changes. */
-const CACHE_VERSION = 'macropilot-v1.0.4';
+const CACHE_VERSION = 'macropilot-v1.0.5';
 const APP_SHELL = [
   './',
   './index.html',
