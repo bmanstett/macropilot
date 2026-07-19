@@ -77,6 +77,18 @@ provides it automatically).
   files somewhere you trust (they are not encrypted).
 - **No accounts** means no passwords to leak and no server to breach.
 
+## AI photo analysis (optional)
+
+**Add → 📸 Photo** estimates calories, protein, carbs, and fat from a meal photo
+using Anthropic's Claude vision API with **your own API key** (set up under
+More → AI photo analysis; get a key at platform.claude.com). Photos are
+downscaled on-device and sent only when you tap Analyze. Cost comes from your
+key: roughly 1–4¢/photo on Claude Opus 4.8 (default, most accurate) or well
+under 1¢ on Claude Haiku 4.5. Every result is an editable estimate you confirm
+before saving — entries are labeled "AI photo estimate" with a confidence level,
+because photo estimates are ballparks, not measurements. Without a key, the
+photo button still lets you attach photos to the diary and log foods manually.
+
 ## Barcode scanning
 
 Camera scanning works everywhere: browsers with the native Barcode Detection API

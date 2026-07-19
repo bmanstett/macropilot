@@ -928,6 +928,7 @@
         <h3 style="margin-top:0">Data</h3>
         <button class="setting-row" data-r="backup"><span>Backup & restore (file)<br><span class="tiny">${st.lastBackupAt ? 'Last backup ' + new Date(st.lastBackupAt).toLocaleDateString() : 'No backup yet — recommended!'}</span></span><span class="chev">›</span></button>
         <button class="setting-row" data-r="cloud"><span>Cloud backup (GitHub)<br><span class="tiny">Encrypted on-device, stored in a private repo you own</span></span><span class="chev">›</span></button>
+        <button class="setting-row" data-r="aiphoto"><span>AI photo analysis<br><span class="tiny">Estimate calories from meal photos — your own Anthropic API key</span></span><span class="chev">›</span></button>
         <button class="setting-row" data-r="csv"><span>CSV export & import</span><span class="chev">›</span></button>
         <button class="setting-row" data-r="print"><span>Printable weekly summary</span><span class="chev">›</span></button>
         <button class="setting-row" data-r="trash"><span>Trash (recently deleted)</span><span class="chev">›</span></button>
@@ -970,6 +971,7 @@
       if (k === 'nutrients') nutrientsSheet();
       if (k === 'backup') backupSheet();
       if (k === 'cloud') SYNC.openSheet();
+      if (k === 'aiphoto') AI.settingsSheet();
       if (k === 'csv') csvSheet();
       if (k === 'print') printWeek();
       if (k === 'trash') trashSheet();

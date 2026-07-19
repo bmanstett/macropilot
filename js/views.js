@@ -562,6 +562,7 @@
         <button class="chip" data-quick="nl">✏️ Describe</button>
         <button class="chip" data-quick="voice">🎤 Voice</button>
         <button class="chip" data-quick="scan">📷 Scan</button>
+        <button class="chip" data-quick="photo">📸 Photo</button>
         <button class="chip" data-quick="label">🏷️ Label</button>
         <button class="chip" data-quick="newrecipe">📖 Recipe</button>
         <button class="chip" data-quick="plan">🧩 Suggest a meal</button>
@@ -667,6 +668,7 @@
       if (a === 'nl') UI.nlSheet({ meal, date });
       if (a === 'voice') UI.nlSheet({ meal, date, voice: true });
       if (a === 'scan') UI.barcodeSheet({ meal, date });
+      if (a === 'photo') AI.openSheet({ meal, date });
       if (a === 'label') UI.labelFormSheet({ meal, date, name: query });
       if (a === 'newrecipe') UI.recipeEditor(null);
       if (a === 'plan') UI.plannerSheet({ meal, date });
